@@ -1,19 +1,17 @@
 use crate::cpu::backend::CpuBackend;
-use crate::gpu::backend::GpuBackend;
 
-pub enum Backend {
-    Cpu(CpuBackend),
-    Gpu(GpuBackend),
+pub struct Dispatcher {
+    cpu_backend: CpuBackend,
 }
-
-pub struct Dispatcher;
 
 impl Dispatcher {
     pub fn new() -> Self {
-        todo!()
+        Dispatcher {
+            cpu_backend: CpuBackend::new(),
+        }
     }
 
-    pub fn get_backend() -> Backend {
-        todo!()
+    pub fn head<'a, T>(&self, array: &'a [T]) -> Option<&'a T> {
+        self.cpu_backend.head(array)
     }
 }
