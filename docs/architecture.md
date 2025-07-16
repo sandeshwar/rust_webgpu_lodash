@@ -79,7 +79,7 @@ This section provides the definitive technology selection for the project. All d
 | **GPU API**       | WebGPU     | -       | Graphics and compute API for GPU acceleration | Modern, cross-platform, and safer than other GPU APIs.                    |
 | **GPU Backend**   | `wgpu`     | 0.20.0  | Rust implementation of WebGPU               | The de-facto standard for WebGPU in Rust, providing portability.          |
 | **CPU Parallelism**| `rayon`    | 1.10.0  | Data parallelism library for CPUs           | Easy to use and provides excellent performance for parallelizing iterators. |
-| **Async Runtime** | `tokio`    | 1.38.0  | Asynchronous runtime for Rust               | Required by `wgpu` for its async API.                                     |
+| **Async Runner**  | `pollster` | 0.3.0   | Simple executor for blocking on futures     | Used to run `wgpu`'s async initialization functions in a sync context.    |
 | **Testing**       | `criterion`| 0.5.1   | Benchmarking library                        | For performance testing and regression analysis.                          |
 | **CI/CD**         | GitHub Actions | -   | Automation of builds, tests, and publishing | Integrates seamlessly with the GitHub repository.                         |
 
@@ -105,7 +105,7 @@ This section provides the definitive technology selection for the project. All d
 
 - **Responsibility:** Manages the global state for the WebGPU interface, including the `wgpu` device, queue, and adapter. It will be initialized lazily on the first GPU-bound call.
 - **Key Interfaces:** `get_device()`, `get_queue()`.
-- **Dependencies:** `wgpu`, `tokio`.
+- **Dependencies:** `wgpu`, `pollster`, `once_cell`, `thiserror`.
 - **Technology Stack:** Rust, `wgpu`.
 
 ### 4.4. `GpuBackend`

@@ -1,4 +1,5 @@
 pub mod array;
+pub mod gpu_context;
 pub mod collection;
 pub mod cpu;
 pub mod dispatcher;
