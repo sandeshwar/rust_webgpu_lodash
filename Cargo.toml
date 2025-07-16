@@ -1,0 +1,13 @@
+[package]
+name = "lodestone"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+wgpu = "0.20.0"
+rayon = "1.10.0"
+tokio = { version = "1.38.0", features = ["full"] }
+log = "0.4"
+
+[dev-dependencies]
+criterion = "0.5.1"
