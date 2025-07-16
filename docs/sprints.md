@@ -12,41 +12,10 @@ This document outlines the planned sprints for the Rust Lodash Port project. Eac
 
 ### Stories:
 
-- **Story 1.1: Project Scaffolding**
-    - **As a developer,** I want the complete project directory structure and `Cargo.toml` file set up,
-    - **so that** I can immediately start building and organizing the library components according to the architecture.
-    - **Acceptance Criteria:**
-        1. The repository contains the folder structure outlined in `docs/architecture.md`.
-        2. `Cargo.toml` is created with initial dependencies (`wgpu`, `rayon`, `tokio`, `criterion`, `log`).
-        3. The project compiles successfully with `cargo build`.
-        4. A basic `README.md` is created.
-
-- **Story 1.2: Continuous Integration**
-    - **As a developer,** I want a CI pipeline in GitHub Actions,
-    - **so that** code quality and test coverage are automatically enforced on every commit.
-    - **Acceptance Criteria:**
-        1. A `ci.yml` workflow is created in `.github/workflows/`.
-        2. The pipeline triggers on pushes to `main` and all pull requests.
-        3. The pipeline runs `cargo clippy -- -D warnings`.
-        4. The pipeline runs `cargo test`.
-
-- **Story 1.3: Backend & Dispatcher Stubs**
-    - **As a developer,** I want stub implementations for the `Dispatcher`, `GpuBackend`, and `CpuBackend`,
-    - **so that** the core architectural components are in place for future implementation.
-    - **Acceptance Criteria:**
-        1. `src/dispatcher.rs`, `src/gpu/backend.rs`, and `src/cpu/backend.rs` are created.
-        2. Each file contains the basic struct/enum definitions as planned in the architecture.
-        3. Functions contain placeholder `todo!()` macros.
-        4. The library still compiles successfully.
-
-- **Story 1.4: End-to-End CPU Path for `head` function**
-    - **As a developer,** I want to implement the `head` function via the CPU backend,
-    - **so that** I can validate the end-to-end data flow from the public API to a backend implementation.
-    - **Acceptance Criteria:**
-        1. A public `head` function is available in the library.
-        2. The `Dispatcher` correctly routes the call to the `CpuBackend`.
-        3. The `CpuBackend` correctly implements the logic for `head`.
-        4. A unit test confirms that `head` returns the first element of a slice.
+- [Story 1.1: Project Scaffolding](stories/1.1.story.md)
+- [Story 1.2: Continuous Integration](stories/1.2.story.md)
+- [Story 1.3: Backend & Dispatcher Stubs](stories/1.3.story.md)
+- [Story 1.4: End-to-End CPU Path for `head` function](stories/1.4.story.md)
 
 ---
 
