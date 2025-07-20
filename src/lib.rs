@@ -6,11 +6,16 @@ pub mod dispatcher;
 pub mod gpu;
 
 use dispatcher::Dispatcher;
+use once_cell::sync::Lazy;
 
-static DISPATCHER: once_cell::sync::Lazy<Dispatcher> = once_cell::sync::Lazy::new(Dispatcher::new);
+static DISPATCHER: Lazy<Dispatcher> = Lazy::new(Dispatcher::new);
 
 pub fn head<'a, T>(array: &'a [T]) -> Option<&'a T> {
     DISPATCHER.head(array)
+}
+
+pub fn map(array: &[f32]) -> Vec<f32> {
+    DISPATCHER.map(array)
 }
 
 #[cfg(test)]

@@ -4,12 +4,17 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+rayon = "1.10.0"
 once_cell = "1.19.0"
 wgpu = "0.20.0"
-rayon = "1.10.0"
 pollster = "0.3.0"
 thiserror = "1.0.61"
 log = "0.4"
+bytemuck = { version = "1.15.0", features = ["derive"] }
 
 [dev-dependencies]
-criterion = "0.5.1"
+criterion = { version = "0.5.1" }
+
+[[bench]]
+name = "map_benchmark"
+harness = false

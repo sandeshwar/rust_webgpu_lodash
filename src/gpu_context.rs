@@ -3,7 +3,7 @@ use std::sync::Arc;
 use thiserror::Error;
 use wgpu;
 
-#[derive(Error, Debug)]
+#[derive(Error, Debug, Clone)]
 pub enum GpuError {
     #[error("Failed to find a compatible GPU adapter.")]
     AdapterNotFound,
